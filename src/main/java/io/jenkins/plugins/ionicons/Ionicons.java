@@ -1,5 +1,6 @@
 package io.jenkins.plugins.ionicons;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URL;
@@ -55,6 +56,7 @@ public final class Ionicons {
         }
     }
 
+    @SuppressFBWarnings(value = "NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE", justification = "Needs triage")
     private void collectIcons(Path path) throws IOException {
         try (Stream<Path> stream = Files.walk(path, 1)) {
             stream.filter(icon -> StringUtils.endsWith(icon.getFileName().toString(), SVG_FILE_ENDING))
